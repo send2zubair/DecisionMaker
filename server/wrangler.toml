@@ -4,3 +4,16 @@ compatibility_date = "2025-11-01"
 
 [observability]
 enabled = true
+
+# Daily cap on paid API use (src/dailyCap.ts). Free plan: SQLite-backed Durable Object.
+[[durable_objects.bindings]]
+name = "DAILY_CAP"
+class_name = "DailyCap"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DailyCap"]
+
+[vars]
+SUGGEST_DAILY_LIMIT = "500"
+TOKEN_DAILY_LIMIT = "50"

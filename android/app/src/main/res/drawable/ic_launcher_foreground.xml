@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon: three reply pills (agree, disagree, neutral) inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="@color/agree"
+        android:pathData="M36,33h36a6,6 0 0 1 0,12h-36a6,6 0 0 1 0,-12z" />
+    <path android:fillColor="@color/disagree"
+        android:pathData="M36,48h28a6,6 0 0 1 0,12h-28a6,6 0 0 1 0,-12z" />
+    <path android:fillColor="@color/neutral"
+        android:pathData="M36,63h20a6,6 0 0 1 0,12h-20a6,6 0 0 1 0,-12z" />
+</vector>

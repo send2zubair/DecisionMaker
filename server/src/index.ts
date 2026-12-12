@@ -1,5 +1,8 @@
 import { SYSTEM_PROMPT, buildUserMessage } from "./prompt";
 import type { SuggestRequest, Suggestions, TokenResponse } from "../../shared/types";
+import type { DailyCap } from "./dailyCap";
+
+export { DailyCap } from "./dailyCap";
 
 export interface Env {
   DEEPGRAM_API_KEY: string;
@@ -7,6 +10,18 @@ export interface Env {
   /** Simple shared secret for the prototype. Replace with real auth before a public launch. */
   APP_SHARED_SECRET: string;
   ANTHROPIC_MODEL?: string;
+  DAILY_CAP: DurableObjectNamespace<DailyCap>;
+  /** Max /suggest calls per UTC day, across all users. */
+  SUGGEST_DAILY_LIMIT?: string;
+  /** Max /token calls (Deepgram sessions and reconnects) per UTC day, across all users. */
+  TOKEN_DAILY_LIMIT?: string;
+}
+
+/** Counts one use of `key` against today's limit; false once the limit is reached. */
+async function withinDailyCap(env: Env, key: string, limit: string | undefined, fallback: number): Promise<boolean> {
+  const max = Number(limit) > 0 ? Number(limit) : fallback;
+  const cap = env.DAILY_CAP.get(env.DAILY_CAP.idFromName("global"));
+  return cap.take(key, max);
 }
 
 const CORS: Record<string, string> = {
@@ -34,8 +49,14 @@ export default {
     }
 
     try {
-      if (req.method === "POST" && url.pathname === "/token") return await getDeepgramToken(env);
-      if (req.method === "POST" && url.pathname === "/suggest") return await suggest(req, env);
+      if (req.method === "POST" && url.pathname === "/token") {
+        if (!(await withinDailyCap(env, "token", env.TOKEN_DAILY_LIMIT, 50))) return json({ error: "daily limit reached" }, 429);
+        return await getDeepgramToken(env);
+      }
+      if (req.method === "POST" && url.pathname === "/suggest") {
+        if (!(await withinDailyCap(env, "suggest", env.SUGGEST_DAILY_LIMIT, 500))) return json({ error: "daily limit reached" }, 429);
+        return await suggest(req, env);
+      }
       return json({ error: "not found" }, 404);
     } catch (err) {
       console.error(err);
