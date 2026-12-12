@@ -130,3 +130,6 @@ Put the printed `https://…workers.dev` URL in `android/secrets.properties` as 
 
 ## Built with Claude Code
 This project was built milestone by milestone with [Claude Code](https://claude.com/claude-code). `CLAUDE.md` holds the architecture, hard rules and API notes, and `docs/ROADMAP.md` has a ready-to-paste prompt for each milestone.
+
+## License
+[MIT](LICENSE)
