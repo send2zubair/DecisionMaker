@@ -1,0 +1,3 @@
+DEEPGRAM_API_KEY=your-deepgram-key
+ANTHROPIC_API_KEY=your-anthropic-key
+APP_SHARED_SECRET=pick-any-long-random-string

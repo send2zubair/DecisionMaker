@@ -1,0 +1,24 @@
+node_modules/
+.dev.vars
+.env
+.env.*
+!.env.example
+.wrangler/
+dist/
+*.log
+.DS_Store
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/secrets.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Claude Code local settings
+.claude/settings.local.json

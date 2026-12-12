@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0B0D10</color>
+    <color name="surface">#15181D</color>
+    <color name="border">#262A31</color>
+    <color name="text">#F2F4F7</color>
+    <color name="text_muted">#9AA3AF</color>
+    <color name="speaker_me">#C9A7FF</color>
+    <color name="speaker_other">#7CB7FF</color>
+    <color name="agree">#1F9D55</color>
+    <color name="agree_surface">#0F2A1B</color>
+    <color name="disagree">#E5484D</color>
+    <color name="disagree_surface">#2E1416</color>
+    <color name="neutral">#9AA3AF</color>
+    <color name="neutral_surface">#1E2227</color>
+</resources>
